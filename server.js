@@ -201,6 +201,13 @@ app.put("/admin/questions/:id", async (req, res) => {
 
 });
 
-app.listen(10000, () => {
+app.listen(10000, async () => {
   console.log("Server running on port 10000");
+
+  try {
+    const result = await pool.query("SELECT NOW()");
+    console.log("Supabase DB connection OK:", result.rows[0]);
+  } catch (e) {
+    console.error("Supabase DB connection FAILED:", e.message);
+  }
 });
